@@ -1,6 +1,6 @@
 import json, subprocess, os, sys
 sys.path.insert(0, 'scripts'); from shots import SHOTS, END_BG, END
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageFilter, ImageEnhance
 C = json.load(open('../work/chrono.json'))
 os.makedirs('media', exist_ok=True)
 out = {}
@@ -28,6 +28,16 @@ for i, d, _, opt in SHOTS + [(END_BG, END, None, {})]:
         f = f'media/{stem}.jpg'
         im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
         land = im.width > im.height
+        if opt.get('fit'):  # photo de groupe : image entière, fond flouté, rien de coupé
+            f = f'media/{stem}-fit.jpg'; key = f'{i}f'
+            bg = ImageOps.fit(im, (1080, 1920), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
+            bg = ImageEnhance.Brightness(bg).enhance(0.55)
+            w = 1000; h = round(im.height * w / im.width)
+            if h > 1340: h = 1340; w = round(im.width * h / im.height)
+            fg = im.resize((w, h), Image.LANCZOS)
+            y = 120 if h > 1100 else (1920 - h) // 2 - 60   # au-dessus de l'étiquette de lieu
+            bg.paste(fg, ((1080 - w) // 2, y)); bg.save(f, quality=90)
+            out[key] = dict(file=f, kind='photo', land=False, fit=True); continue
         if not os.path.exists(f):
             h = 2000 if land else int(2200 * max(1, (im.height / im.width) / (1920 / 1080)))
             im.resize((round(im.width * h / im.height), h), Image.LANCZOS).save(f, quality=88)

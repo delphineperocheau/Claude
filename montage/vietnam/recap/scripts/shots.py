@@ -1,4 +1,5 @@
 # Plans : (index chronologique dans ../work/chrono.json, durée, étiquette lieu ou None, options)
+# options photo : fit = image entière sur fond flouté (photos de groupe : personne coupé)
 # options vidéo : ss = début (s), crop = recadrage ffmpeg avant mise au format 1080x1920
 SHOTS = [
     (432, 4.0, None, {}),                 # lever du soleil sur la baie d'Ha Long (titre)
@@ -10,9 +11,8 @@ SHOTS = [
     (109, 1.5, None, {}),                 # danse (vidéo)
     (130, 1.5, None, {}),
     (162, 1.5, None, {}),                 # drapeau et rizières
-    (178, 2.0, None, {}),                 # groupe dans la piscine
+    (178, 2.0, None, {'fit': True}),                 # groupe dans la piscine
     (191, 1.5, "Ninh Bình", {}),          # lever du soleil
-    (212, 1.5, None, {}),
     (296, 1.5, None, {}),                 # barque
     (332, 2.0, None, {}),                 # anniversaire (vidéo)
     (363, 1.5, None, {}),                 # vue de Hang Múa
@@ -21,7 +21,8 @@ SHOTS = [
     (413, 1.5, None, {}),
     (429, 1.5, None, {}),                 # arc-en-ciel
     (465, 1.5, "Huế", {}),
-    (474, 1.5, None, {}),
+    (491, 1.5, None, {}),                 # parc aquatique abandonné : le dragon
+    (659, 2.0, None, {'fit': True}),      # groupe sur le pont du dragon
     (518, 1.5, "Hội An", {}),
     (567, 1.5, None, {}),                 # bateaux paniers
     (604, 1.5, None, {}),
@@ -32,16 +33,18 @@ SHOTS = [
     (735, 1.5, "Củ Chi", {}),             # tunnels
     (739, 1.5, None, {}),
     (762, 1.5, "Saïgon", {}),             # en scooter
-    (770, 2.0, None, {}),                 # groupe banh mi
-    (788, 1.5, None, {}),
-    (797, 2.0, None, {}),                 # groupe au marché
+    (766, 2.5, None, {'ss': 1.4}),        # food tour en scooter
+    (770, 2.0, None, {'fit': True}),                 # groupe banh mi
+    (797, 2.0, None, {'fit': True}),                 # groupe au marché
+    (812, 2.0, None, {'ss': 2.8}),        # selfie en scooter
+    (813, 2.5, None, {'ss': 13.0}),       # scooter sur le pont illuminé
     (842, 1.5, "Mékong", {}),
-    (849, 1.5, None, {}),
     (852, 1.5, None, {}),
     (886, 1.5, None, {}),
-    (893, 2.0, "Saïgon", {}),             # dîner de groupe
+    (893, 2.0, "Saïgon", {'fit': True}),             # dîner de groupe
     (914, 1.5, None, {}),
     (953, 2.0, None, {}),                 # pont illuminé
+    (808, 2.5, None, {'fit': True}),      # groupe de nuit, en entier
 ]
 END_BG = 808                              # groupe de nuit
 END = 4.5

@@ -10,8 +10,8 @@ def logo_svg(cls, road):
 el, js = [], []
 t = 0.0
 chapters = []  # (start, label)
-for i, (k, d, lab, _) in enumerate(SHOTS):
-    m = M[str(k)]; s = round(t, 3); sid = f"s{i}"
+for i, (k, d, lab, o) in enumerate(SHOTS):
+    m = M[f'{k}f' if o.get('fit') else str(k)]; s = round(t, 3); sid = f"s{i}"
     if lab: chapters.append((s, lab))
     zin = i % 2 == 0
     if m['kind'] == 'video':
@@ -26,7 +26,8 @@ for i, (k, d, lab, _) in enumerate(SHOTS):
             js.append(f'tl.fromTo("#{sid}-img", {{x: {a:.0f}}}, {{x: {b:.0f}, duration: {d}, ease: "none"}}, {s});')
         else:
             el.append(f'<div id="{sid}" class="clip scene" data-start="{s}" data-duration="{d}" data-track-index="0"><img id="{sid}-img" class="cover" src="{m["file"]}" alt="" /></div>')
-            js.append(f'tl.fromTo("#{sid}-img", {{scale: {1.02 if zin else 1.12}}}, {{scale: {1.12 if zin else 1.02}, duration: {d}, ease: "none"}}, {s});')
+            z0, z1 = (1.0, 1.035) if m.get('fit') else (1.02, 1.12)
+            js.append(f'tl.fromTo("#{sid}-img", {{scale: {z0 if zin else z1}}}, {{scale: {z1 if zin else z0}, duration: {d}, ease: "none"}}, {s});')
     t += d
 e0 = round(t, 3); total = round(e0 + END, 3)
 
