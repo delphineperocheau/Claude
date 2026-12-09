@@ -1,0 +1,36 @@
+import json, subprocess, os, sys
+sys.path.insert(0, 'scripts'); from shots import SHOTS, END_BG, END
+from PIL import Image, ImageOps
+C = json.load(open('../work/chrono.json'))
+os.makedirs('media', exist_ok=True)
+out = {}
+for i, d, _, opt in SHOTS + [(END_BG, END, None, {})]:
+    n = C[i]['f']; src = '../rushes/' + n; stem = f'{i:04d}'
+    if n.endswith('.mp4'):
+        f = f'media/{stem}.mp4'
+        dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]))
+        need = d + 0.6
+        st = opt.get('ss', max(0, dur / 2 - need / 2))
+        land = C[i]['w'] > C[i]['h']
+        if land:  # fond flouté + image entière
+            fc = (f"[0:v]{'crop=' + opt['crop'] + ',' if 'crop' in opt else ''}split[a][b];"
+                  "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3[bg];"
+                  "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,eq=contrast=1.05:saturation=1.12,fps=30,format=yuv420p")
+            args = ['-filter_complex', fc]
+        else:
+            vf = (f"crop={opt['crop']}," if 'crop' in opt else '') + 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=contrast=1.05:saturation=1.12,fps=30,format=yuv420p'
+            args = ['-vf', vf]
+        if not os.path.exists(f):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{st:.2f}', '-i', src, '-t', f'{need:.2f}', '-an', *args,
+                            '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', f], check=True)
+        out[str(i)] = dict(file=f, kind='video')
+    else:
+        f = f'media/{stem}.jpg'
+        im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+        land = im.width > im.height
+        if not os.path.exists(f):
+            h = 2000 if land else int(2200 * max(1, (im.height / im.width) / (1920 / 1080)))
+            im.resize((round(im.width * h / im.height), h), Image.LANCZOS).save(f, quality=88)
+        out[str(i)] = dict(file=f, kind='photo', land=land)
+json.dump(out, open('media/index.json', 'w'), indent=1)
+print(len(out), 'médias')
