@@ -69,7 +69,6 @@ SHOTS = [
     (914, 1.0, None, {}),
     (940, 1.0, None, {}),
     (953, 1.5, None, {}),                 # pont illuminé
-    (962, 1.0, None, {}),                 # en tenue Grab
     (799, 2.5, None, F),                  # groupe au marché, en entier
 ]
 # Deux musiques possibles (MUSIQUE=A ou B), chaque plan dure un nombre entier de temps.
