@@ -1,7 +1,7 @@
 """Génère index.html du récap WeRoad Vietnam."""
 import json, html, subprocess, sys
 from PIL import Image
-sys.path.insert(0, 'scripts'); from shots import SHOTS, END_BG, END, TITLE, SUB, DATES
+sys.path.insert(0, 'scripts'); from shots import SHOTS, END_BG, END, TITLE, SUB, DATES, MUSIC_FILE, FADE
 M = json.load(open('media/index.json'))
 logo = open('assets/weroad-logo.svg').read()
 def logo_svg(cls, road):
@@ -29,6 +29,7 @@ for i, (k, d, lab, o) in enumerate(SHOTS):
             z0, z1 = (1.0, 1.035) if m.get('fit') else (1.02, 1.12)
             js.append(f'tl.fromTo("#{sid}-img", {{scale: {z0 if zin else z1}}}, {{scale: {z1 if zin else z0}, duration: {d}, ease: "none"}}, {s});')
     t += d
+    t = round(t, 4)
 e0 = round(t, 3); total = round(e0 + END, 3)
 
 # étiquettes de lieu (durée du chapitre) + balayage corail aux changements de chapitre
@@ -69,7 +70,7 @@ js += [
 
 # fin
 el.append(f'''<div id="end" class="clip scene" data-start="{e0}" data-duration="{END}" data-track-index="0" data-layout-allow-overlap>
-  <img id="e-bg" class="cover" src="{M[str(END_BG)]["file"]}" alt="" />
+  <img id="e-bg" class="cover" src="{M[f"{END_BG}f"]["file"]}" alt="" />
   <div class="e-shade"></div>
   <div class="e-txt">
     {logo_svg("e-logo", "#FFFFFF")}
@@ -89,10 +90,10 @@ js += [
 ]
 
 # audio
-auto = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.5, "v": 1}, {"t": total - 1.2, "v": 1}, {"t": total, "v": 0}]}]}
-el.append(f"<audio id=\"music\" src=\"assets/musique.wav\" data-start=\"0\" data-duration=\"{total}\" data-media-start=\"0\" data-track-index=\"11\" data-volume=\"0.9\" data-automation='{json.dumps(auto)}'></audio>")
+auto = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.5, "v": 1}, {"t": round(total - FADE, 3), "v": 1}, {"t": total, "v": 0}]}]}
+el.append(f"<audio id=\"music\" src=\"{MUSIC_FILE}\" data-start=\"0\" data-duration=\"{total}\" data-media-start=\"0\" data-track-index=\"11\" data-volume=\"0.9\" data-automation='{json.dumps(auto)}'></audio>")
 def dur(f): return round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])), 3)
-sfx = [("whoosh-cinematic", 0.0, 0.3)] + [("whoosh-short", round(s - 0.25, 3), 0.25) for s, _ in chapters[1:]] + [("chime", e0 + 0.2, 0.35)]
+sfx = [("whoosh-cinematic", 0.0, 0.2)] + [("whoosh-short", round(s - 0.25, 3), 0.15) for s, _ in chapters[1:]] + [("chime", e0 + 0.2, 0.2)]
 for i, (n, st, v) in enumerate(sfx):
     el.append(f'<audio id="sfx-{i}" src="assets/{n}.mp3" data-start="{max(0, st)}" data-duration="{dur("assets/" + n + ".mp3")}" data-track-index="{20 + i}" data-volume="{v}"></audio>')
 

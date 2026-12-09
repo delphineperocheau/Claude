@@ -4,12 +4,12 @@ from PIL import Image, ImageOps, ImageFilter, ImageEnhance
 C = json.load(open('../work/chrono.json'))
 os.makedirs('media', exist_ok=True)
 out = {}
-for i, d, _, opt in SHOTS + [(END_BG, END, None, {})]:
+for i, d, _, opt in SHOTS + [(END_BG, END, None, {'fit': True})]:
     n = C[i]['f']; src = '../rushes/' + n; stem = f'{i:04d}'
     if n.endswith('.mp4'):
         f = f'media/{stem}.mp4'
         dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]))
-        need = d + 0.6
+        need = max(d, 2.2) + 0.6   # couvre les deux musiques
         st = opt.get('ss', max(0, dur / 2 - need / 2))
         land = C[i]['w'] > C[i]['h']
         if land:  # fond flouté + image entière
@@ -20,7 +20,8 @@ for i, d, _, opt in SHOTS + [(END_BG, END, None, {})]:
         else:
             vf = (f"crop={opt['crop']}," if 'crop' in opt else '') + 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=contrast=1.05:saturation=1.12,fps=30,format=yuv420p'
             args = ['-vf', vf]
-        if not os.path.exists(f):
+        have = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f])) if os.path.exists(f) else 0
+        if have < need - 0.05:
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{st:.2f}', '-i', src, '-t', f'{need:.2f}', '-an', *args,
                             '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', f], check=True)
         out[str(i)] = dict(file=f, kind='video')
