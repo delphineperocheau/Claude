@@ -29,7 +29,7 @@ SHOTS = [
     (413, 1.0, None, {}),
     (424, 1.0, None, {}),                 # coucher de soleil
     (429, 1.0, None, {}),                 # arc-en-ciel
-    (457, 5.0, "Train de nuit", {'ss': 1.0, 'sec': 5.0, 'son': True}),  # on passe au-dessus des gens assis au sol, son d'origine
+    (458, 5.5, "Train de nuit", {'ss': 29.0, 'sec': 5.5, 'son': True}),  # portée à bout de bras au-dessus du groupe, son d'origine
     (465, 1.5, "Huế", {}),
     (491, 1.0, None, {}),                 # parc aquatique abandonné : le dragon
     (659, 2.0, None, F),                  # groupe sur le pont du dragon
