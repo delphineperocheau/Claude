@@ -39,7 +39,6 @@ SHOTS = [
     (567, 1.0, None, {}),                 # bateaux paniers
     (604, 1.0, None, {}),
     (629, 1.5, None, {}),                 # flambée cours de cuisine (vidéo)
-    (632, 1.0, None, {}),
     (640, 1.0, None, {}),                 # atelier lanternes
     (655, 1.0, None, {}),
     (673, 1.0, None, {}),
@@ -66,7 +65,6 @@ SHOTS = [
     (864, 1.0, None, {}),                 # vin de serpent
     (880, 1.0, None, {}),
     (886, 1.0, None, {}),
-    (891, 1.0, None, {}),                 # sieste dans le bus
     (893, 2.0, "Saïgon", F),              # dîner de groupe
     (914, 1.0, None, {}),
     (940, 1.0, None, {}),
