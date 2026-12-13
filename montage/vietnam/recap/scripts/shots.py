@@ -1,6 +1,7 @@
 # Plans : (index chronologique dans ../work/chrono.json, durée, étiquette lieu ou None, options)
 # options photo : fit = image entière sur fond flouté (photos de groupe : personne n'est coupé)
-# options vidéo : ss = début (s), crop = recadrage ffmpeg avant mise au format 1080x1920
+# options vidéo : ss = début (s), crop = recadrage ffmpeg avant mise au format 1080x1920,
+#   sec = durée voulue (arrondie au temps), son = garder le son d'origine (la musique baisse)
 F = {'fit': True}
 SHOTS = [
     (432, 4.0, None, {}),                 # lever du soleil sur la baie d'Ha Long (titre)
@@ -28,6 +29,7 @@ SHOTS = [
     (413, 1.0, None, {}),
     (424, 1.0, None, {}),                 # coucher de soleil
     (429, 1.0, None, {}),                 # arc-en-ciel
+    (457, 5.0, "Train de nuit", {'ss': 1.0, 'sec': 5.0, 'son': True}),  # on passe au-dessus des gens assis au sol, son d'origine
     (465, 1.5, "Huế", {}),
     (491, 1.0, None, {}),                 # parc aquatique abandonné : le dragon
     (659, 2.0, None, F),                  # groupe sur le pont du dragon
@@ -88,6 +90,7 @@ def _beats():
     nb = []
     for k, (i, d, l, o) in enumerate(SHOTS):
         if k == 0: nb.append(6)
+        elif 'sec' in o: nb.append(round(o['sec'] / BEAT))
         elif l: nb.append(2)
         elif o.get('fit') or _VID(i): nb.append(3)
         else: nb.append(1)

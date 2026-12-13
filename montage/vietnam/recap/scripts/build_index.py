@@ -10,11 +10,13 @@ def logo_svg(cls, road):
 el, js = [], []
 t = 0.0
 chapters = []  # (start, label)
+ducks = []  # (début, durée, fichier son) des plans au son d'origine
 for i, (k, d, lab, o) in enumerate(SHOTS):
     m = M[f'{k}f' if o.get('fit') else str(k)]; s = round(t, 3); sid = f"s{i}"
     if lab: chapters.append((s, lab))
     zin = i % 2 == 0
     if m['kind'] == 'video':
+        if m.get('son'): ducks.append((s, d, m['son']))
         el.append(f'<video id="{sid}" class="clip shot" src="{m["file"]}" data-start="{s}" data-duration="{d}" data-media-start="0.3" data-track-index="0" muted playsinline></video>')
         js.append(f'tl.fromTo("#{sid}", {{scale: {1.0 if zin else 1.08}}}, {{scale: {1.08 if zin else 1.0}, duration: {d}, ease: "none"}}, {s});')
     else:
@@ -90,7 +92,14 @@ js += [
 ]
 
 # audio
-auto = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.5, "v": 1}, {"t": round(total - FADE, 3), "v": 1}, {"t": total, "v": 0}]}]}
+pts = [{"t": 0, "v": 0}, {"t": 0.5, "v": 1}]
+for ds, dd, _ in ducks:  # la musique baisse sous le son d'origine
+    pts += [{"t": round(ds - 0.3, 3), "v": 1}, {"t": round(ds + 0.1, 3), "v": 0.18}, {"t": round(ds + dd - 0.3, 3), "v": 0.18}, {"t": round(ds + dd + 0.2, 3), "v": 1}]
+pts += [{"t": round(total - FADE, 3), "v": 1}, {"t": total, "v": 0}]
+auto = {"version": 1, "lanes": [{"target": "volume", "points": pts}]}
+for j, (ds, dd, f) in enumerate(ducks):
+    va = {"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.15, "v": 1}, {"t": round(dd - 0.35, 3), "v": 1}, {"t": dd, "v": 0}]}]}
+    el.append(f"<audio id=\"son-{j}\" src=\"{f}\" data-start=\"{ds}\" data-duration=\"{dd}\" data-media-start=\"0.3\" data-track-index=\"{12 + j}\" data-volume=\"1\" data-automation='{json.dumps(va)}'></audio>")
 el.append(f"<audio id=\"music\" src=\"{MUSIC_FILE}\" data-start=\"0\" data-duration=\"{total}\" data-media-start=\"0\" data-track-index=\"11\" data-volume=\"0.9\" data-automation='{json.dumps(auto)}'></audio>")
 def dur(f): return round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])), 3)
 sfx = [("whoosh-cinematic", 0.0, 0.2)] + [("whoosh-short", round(s - 0.25, 3), 0.15) for s, _ in chapters[1:]] + [("chime", e0 + 0.2, 0.2)]

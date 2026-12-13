@@ -9,7 +9,7 @@ for i, d, _, opt in SHOTS + [(END_BG, END, None, {'fit': True})]:
     if n.endswith('.mp4'):
         f = f'media/{stem}.mp4'
         dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]))
-        need = max(d, 2.2) + 0.6   # couvre les deux musiques
+        need = max(d, 2.2, opt.get('sec', 0) + 0.2) + 0.6   # couvre les deux musiques
         st = opt.get('ss', max(0, dur / 2 - need / 2))
         land = C[i]['w'] > C[i]['h']
         if land:  # fond flouté + image entière
@@ -24,7 +24,10 @@ for i, d, _, opt in SHOTS + [(END_BG, END, None, {'fit': True})]:
         if have < need - 0.05:
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{st:.2f}', '-i', src, '-t', f'{need:.2f}', '-an', *args,
                             '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', f], check=True)
-        out[str(i)] = dict(file=f, kind='video')
+        if opt.get('son'):  # son d'origine, même découpe que l'image
+            a = f'media/{stem}-son.wav'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{st:.2f}', '-i', src, '-t', f'{need:.2f}', '-vn', '-ac', '2', '-ar', '48000', a], check=True)
+        out[str(i)] = dict(file=f, kind='video', son=f'media/{stem}-son.wav' if opt.get('son') else None)
     else:
         f = f'media/{stem}.jpg'
         im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
