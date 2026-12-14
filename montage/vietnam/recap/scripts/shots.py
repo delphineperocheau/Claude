@@ -7,9 +7,10 @@ SHOTS = [
     (432, 4.0, None, {}),                 # lever du soleil sur la baie d'Ha Long (titre)
     (2, 1.5, "Hanoï", {}),                # train street de nuit
     (24, 2.0, None, {}),                  # le train passe (vidéo)
-    (33, 1.5, "Mai Châu", {}),            # noix de coco
+    (42, 2.0, "Mai Châu", F),             # groupe à Mai Châu
+    (969, 2.0, None, {'ss': 3.0}),        # rizières (vidéo)
     (64, 1.0, None, {}),                  # vélo
-    (89, 1.0, None, {}),
+    (970, 2.0, None, {'ss': 3.0}),        # balade à vélo (vidéo)
     (136, 1.0, None, {}),                 # montagnes
     (109, 1.5, None, {}),                 # danse (vidéo)
     (130, 1.0, None, {}),
@@ -19,16 +20,20 @@ SHOTS = [
     (178, 2.0, None, F),                  # groupe dans la piscine
     (191, 1.5, "Ninh Bình", {}),          # lever du soleil
     (233, 1.0, None, {}),                 # pagode
-    (265, 1.0, None, {}),                 # gilets de sauvetage
     (296, 1.0, None, {}),                 # barque
+    (314, 2.0, None, F),                  # groupe devant la porte du temple
     (332, 2.0, None, {}),                 # anniversaire (vidéo)
     (363, 1.0, None, {}),                 # vue de Hang Múa
-    (364, 1.0, None, {}),
+    (342, 1.0, None, {}),                 # piton de Ninh Bình
     (366, 1.0, None, {}),                 # pagode illuminée
     (403, 1.5, "Baie d'Ha Long", {}),
-    (413, 1.0, None, {}),
+    (391, 1.0, None, {}),
+    (971, 2.0, None, {'ss': 2.3}),        # baie d'Ha Long depuis le bateau (vidéo)
+    (426, 2.0, None, F),                  # le groupe salue la baie
     (424, 1.0, None, {}),                 # coucher de soleil
+    (972, 2.0, None, {'ss': 8.5}),        # croisière entre les pitons (vidéo)
     (429, 1.0, None, {}),                 # arc-en-ciel
+    (438, 1.0, None, {}),
     (458, 5.5, "Train de nuit", {'ss': 29.0, 'sec': 5.5, 'son': True}),  # portée à bout de bras au-dessus du groupe, son d'origine
     (465, 1.5, "Huế", {}),
     (491, 1.0, None, {}),                 # parc aquatique abandonné : le dragon
@@ -37,36 +42,30 @@ SHOTS = [
     (518, 1.5, "Hội An", {}),
     (522, 1.5, None, F),                  # le groupe sous les parapluies
     (567, 1.0, None, {}),                 # bateaux paniers
-    (604, 1.0, None, {}),
     (629, 1.5, None, {}),                 # flambée cours de cuisine (vidéo)
-    (640, 1.0, None, {}),                 # atelier lanternes
-    (655, 1.0, None, {}),
     (673, 1.0, None, {}),
     (678, 1.0, None, {}),
     (679, 1.0, None, {}),                 # lanternes rouges sous la pluie
     (680, 1.0, None, {}),
     (682, 1.5, None, {'crop': '720:720:560:0', 'ss': 4.0}),                 # la rivière illuminée (vidéo)
     (685, 1.5, None, {'ss': 0.3}),        # vendeuse de lanternes sous la pluie (vidéo)
-    (694, 1.0, None, {}),                 # bateau lanternes
     (704, 1.0, None, {}),                 # l'averse de nuit
     (709, 1.0, None, {}),                 # sieste dans l'avion
     (725, 1.5, "Củ Chi", {}),             # tunnels
     (735, 1.0, None, {}),
-    (739, 1.0, None, {}),
     (762, 1.5, "Saïgon", {}),             # en scooter
     (766, 2.0, None, {'ss': 1.4}),        # food tour en scooter
     (770, 2.0, None, F),                  # groupe banh mi
     (776, 1.0, None, {}),                 # bouche de canard
     (812, 2.0, None, {'ss': 2.8}),        # selfie en scooter
     (813, 2.0, None, {'ss': 13.0}),       # scooter sur le pont illuminé
-    (842, 1.5, "Mékong", {}),
-    (846, 1.0, None, {}),
-    (852, 1.0, None, {}),
+    (846, 1.5, "Mékong", {}),
+    (850, 1.0, None, {}),                 # tunnel de palmiers
     (864, 1.0, None, {}),                 # vin de serpent
     (880, 1.0, None, {}),
-    (886, 1.0, None, {}),
     (893, 2.0, "Saïgon", F),              # dîner de groupe
     (914, 1.0, None, {}),
+    (923, 1.0, None, {}),                 # Saïgon vu d'en haut
     (940, 1.0, None, {}),
     (953, 1.5, None, {}),                 # pont illuminé
     (799, 2.5, None, F),                  # groupe au marché, en entier
